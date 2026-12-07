@@ -66,26 +66,40 @@ ORDER BY
 SELECT
     nombre_categoria,
     ROUND(AVG(precio), 2) AS precio_promedio,
-    SUM(precio) AS precio_maximo
-FROM productos
-INNER JOIN categorias
-    ON categorias.categoria_id = productos.categoria_id
-GROUP BY 
+    MAX(precio) AS precio_maximo
+FROM
+    productos
+INNER JOIN categorias 
+	ON categorias.categoria_id = productos.categoria_id
+GROUP BY
     nombre_categoria
 ORDER BY
-    precio_promedio
-;
+    precio_promedio;
+
 --- TOTAL DE PEDIDOS AGRUPADOS POR MES UTILIZANDO (EXTRACT, MONTH, FROM)
-SELECT 
-    EXTRACT(YEAR FROM fecha_pedido) AS ano,
-    TRIM(TO_CHAR(fecha_pedido, 'TMMonth')) AS mes,
+SELECT
+    EXTRACT (
+        YEAR
+        FROM
+            fecha_pedido
+    ) AS ano,
+    TRIM (TO_CHAR(fecha_pedido, 'TMMonth')) AS mes,
     COUNT(*) AS total_de_pedidos_hechos
-FROM pedidos
+FROM
+    pedidos
 GROUP BY
     ano,
-    EXTRACT(MONTH FROM fecha_pedido),
-    TRIM(TO_CHAR(fecha_pedido, 'TMMonth'))
+    EXTRACT (
+        MONTH
+        FROM
+            fecha_pedido
+    ),
+    TRIM (TO_CHAR(fecha_pedido, 'TMMonth'))
 ORDER BY
     ano,
-    EXTRACT(MONTH FROM fecha_pedido)
+    EXTRACT (
+        MONTH
+        FROM
+            fecha_pedido
+    )
 ;

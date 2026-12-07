@@ -52,7 +52,7 @@ FROM pedidos pe
 INNER JOIN detalle_pedidos dp
 	ON dp.pedido_id = pe.pedido_id
 GROUP BY TO_CHAR(pe.fecha_pedido, 'YYYY-MM')
-ORDER BY total_recaudado DESC
+ORDER BY sum(dp.cantidad * dp.precio_unitario) DESC
 LIMIT 12
 ;
 

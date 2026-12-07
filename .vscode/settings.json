@@ -1,3 +1,15 @@
 {
-    "sqlPreview.activeConnectionId": "conn_1796514857057"
+    "sqlPreview.activeConnectionId": "conn_1796514857057",
+    "sqltools.connections": [
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "name": "tienda-latam",
+            "database": "tienda-latam",
+            "username": "postgres"
+        }
+    ]
 }
