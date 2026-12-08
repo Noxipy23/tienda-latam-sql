@@ -29,17 +29,16 @@ FROM sucursales;
 SELECT 
 	pa.nombre_pais,
 	COUNT(DISTINCT pe.sucursal_id) 										AS sucursal_por_pais,
-	TO_CHAR(SUM(dp.cantidad * dp.precio_unitario), 'FM$999,999,999.00') AS total_recaudado,
-	TO_CHAR(AVG(dp.cantidad * dp.precio_unitario), 'FM$999,999,999.00') AS ticket_promedio
+	TO_CHAR(SUM(pe.total), 'FM$999,999,999.00') 						AS total_recaudado,
+	TO_CHAR(AVG(pe.total), 'FM$999,999,999.00')							AS ticket_promedio
 FROM pedidos pe
 INNER JOIN sucursales s
 	ON s.sucursal_id = pe.sucursal_id
 INNER JOIN paises pa
 	ON pa.pais_id = s.pais_id
-INNER JOIN detalle_pedidos dp
-	ON dp.pedido_id = pe.pedido_id
+WHERE estado <> 'Cancelado'   -- Se excluyen pedidos cancelados.
 GROUP BY pa.nombre_pais
-ORDER BY ticket_promedio DESC;
+ORDER BY AVG(pe.total) DESC;
 
 -- ============================================================
 -- VARIANTE 1: Reporte por mes (top 12 meses)

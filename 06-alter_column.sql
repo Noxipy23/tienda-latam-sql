@@ -3,7 +3,7 @@ ALTER TABLE sucursales
 			   CONSTRAINT fk_sucursal_pais REFERENCES paises(pais_id);
 
 SELECT COUNT(*)
-	FROM sucursales
+	FROM sucursales;
 
 UPDATE sucursales AS s
 SET pais_id = v.pais_id
