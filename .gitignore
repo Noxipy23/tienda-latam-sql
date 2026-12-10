@@ -1,0 +1,7 @@
+# Credenciales locales (se crean copiando .env.example)
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
